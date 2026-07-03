@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuevas Tecnologías | IES Integración de las Américas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2137;
+    --steel:#2C5D82;
+    --steel-light:#4C86AC;
+    --amber:#C9962E;
+    --amber-light:#E3B65C;
+    --paper:#F5F7F9;
+    --card:#FFFFFF;
+    --line:#D9E1E8;
+    --text:#16232E;
+    --text-soft:#4A5B68;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber-light);color:var(--ink);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 20px;
+    box-shadow:0 2px 18px rgba(11,33,55,0.25);
+  }
+  .brand{
+    display:flex;flex-direction:column;line-height:1.05;
+  }
+  .brand .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.18em;color:var(--amber-light);text-transform:uppercase;
+  }
+  .brand .title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:18px;font-weight:700;color:#fff;letter-spacing:.01em;
+  }
+
+  .burger{
+    width:42px;height:42px;border-radius:10px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    cursor:pointer;transition:background .3s ease;
+    z-index:200;
+  }
+  .burger:hover{background:rgba(255,255,255,0.14);}
+  .burger span{
+    width:20px;height:2px;background:#fff;border-radius:2px;
+    transition:transform .35s cubic-bezier(.6,.2,.2,1), opacity .25s ease;
+  }
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ---------- NAV OVERLAY ---------- */
+  nav.menu{
+    position:fixed;inset:0;
+    background:linear-gradient(160deg,var(--ink) 0%, #0F2E4A 55%, var(--steel) 130%);
+    z-index:150;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:40px;
+    transform:translateX(100%);
+    transition:transform .5s cubic-bezier(.7,0,.16,1);
+  }
+  nav.menu.open{transform:translateX(0);}
+  nav.menu ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  nav.menu li a{
+    display:flex;align-items:baseline;gap:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(26px,7vw,40px);font-weight:600;
+    color:#fff;text-decoration:none;
+    padding:14px 4px;border-bottom:1px solid rgba(255,255,255,0.1);
+    opacity:0;transform:translateY(14px);
+    transition:opacity .4s ease, transform .4s ease, color .3s ease;
+  }
+  nav.menu.open li a{opacity:1;transform:translateY(0);}
+  nav.menu li:nth-child(1) a{transition-delay:.08s;}
+  nav.menu li:nth-child(2) a{transition-delay:.14s;}
+  nav.menu li:nth-child(3) a{transition-delay:.20s;}
+  nav.menu li:nth-child(4) a{transition-delay:.26s;}
+  nav.menu li:nth-child(5) a{transition-delay:.32s;}
+  nav.menu li:nth-child(6) a{transition-delay:.38s;}
+  nav.menu li:nth-child(7) a{transition-delay:.44s;}
+  nav.menu li a:hover{color:var(--amber-light);}
+  nav.menu li a .num{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber-light);
+  }
+  .menu-footer{
+    position:absolute;bottom:36px;left:40px;right:40px;
+    color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:.05em;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 20px 56px;
+    background:radial-gradient(circle at 30% 20%, rgba(15,51,85,0.85) 0%, rgba(11,33,55,0.85) 65%), url('https://source.unsplash.com/1600x900/?technology,network');
+    background-size:cover;background-position:center; color:#fff;text-align:center;
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+    color:var(--amber-light);text-transform:uppercase;
+  }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(34px,8vw,58px);line-height:1.02;margin-top:14px;
+    letter-spacing:-.01em;
+  }
+  .hero h1 span{color:var(--amber-light);}
+  .hero p.sub{
+    max-width:520px;margin:18px auto 0;color:rgba(255,255,255,0.72);
+    font-size:15px;line-height:1.6;
+  }
+
+  /* signature SVG circuit illustration */
+  .circuit-wrap{
+    margin:44px auto 0; max-width:520px; position:relative;
+  }
+  .circuit-wrap svg{width:100%;height:auto;display:block;}
+  .node-label{
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:rgba(255,255,255,0.75);
+    letter-spacing:.03em;
+  }
+  .node-dot{fill:var(--amber-light);}
+  .pulse{
+    animation:pulse 2.6s ease-in-out infinite;
+    transform-origin:center;
+  }
+  .pulse.d2{animation-delay:.5s;}
+  .pulse.d3{animation-delay:1s;}
+  .pulse.d4{animation-delay:1.5s;}
+  @keyframes pulse{
+    0%,100%{opacity:.55;r:3.2;}
+    50%{opacity:1;r:5.5;}
+  }
+  .wire{
+    stroke:rgba(76,134,172,0.55);stroke-width:1.4;fill:none;
+    stroke-dasharray:6 5;
+    animation:flow 3.5s linear infinite;
+  }
+  @keyframes flow{to{stroke-dashoffset:-110;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse,.wire{animation:none;}
+  }
+
+  /* ---------- MAIN / ACCORDION ---------- */
+  main{max-width:760px;margin:0 auto;padding:52px 20px 20px;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--steel-light);
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;display:block;
+  }
+  .intro-line{
+    font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;
+    color:var(--ink);margin-bottom:36px;line-height:1.35;
+  }
+
+  .accordion{border-top:1px solid var(--line);}
+  .acc-item{border-bottom:1px solid var(--line);}
+  .acc-head{
+    width:100%;background:none;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:22px 4px;text-align:left;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .acc-head .left{display:flex;align-items:center;gap:16px;}
+  .acc-head .idx{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);
+    border:1px solid var(--amber);border-radius:50%;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .acc-head h2{
+    font-size:19px;font-weight:600;color:var(--ink);
+  }
+  .acc-head .plus{
+    width:26px;height:26px;flex-shrink:0;position:relative;
+  }
+  .acc-head .plus::before,.acc-head .plus::after{
+    content:'';position:absolute;background:var(--steel);
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    transition:transform .35s cubic-bezier(.6,.2,.2,1), background .3s ease;
+  }
+  .acc-head .plus::before{width:16px;height:2px;}
+  .acc-head .plus::after{width:2px;height:16px;}
+  .acc-item.open .acc-head .plus::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .acc-item.open .acc-head .plus::before,
+  .acc-item.open .acc-head .plus::after{background:var(--amber);}
+  .acc-item.open .acc-head h2{color:var(--steel);}
+
+  .acc-panel{
+    max-height:0;overflow:hidden;
+    transition:max-height .55s cubic-bezier(.65,0,.15,1);
+  }
+  .acc-inner{padding:0 4px 30px 4px;}
+  .acc-inner p{
+    font-size:15px;line-height:1.7;color:var(--text-soft);margin-bottom:14px;
+  }
+  .acc-inner b{color:var(--ink);font-weight:600;}
+  .term-grid{display:flex;flex-direction:column;gap:16px;margin-top:6px;}
+  .term{
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--steel);
+    border-radius:8px;padding:12px;display:flex;gap:12px;align-items:flex-start;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .term:hover{border-left-color:var(--amber);transform:translateX(4px);}
+  .term h3{
+    font-family:'Space Grotesk',sans-serif;font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:6px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .term-thumb{width:110px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex-shrink:0}
+  .term .term-body{flex:1}
+  .term h3 .tag{
+    font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--steel-light);
+    border:1px solid var(--line);padding:2px 6px;border-radius:20px;letter-spacing:.03em;
+  }
+  .term p{font-size:14px;color:var(--text-soft);margin:0;line-height:1.65;}
+
+  .divider-list{margin-top:8px;}
+  .divider-list li{
+    list-style:none;position:relative;padding-left:20px;margin-bottom:10px;
+    font-size:14.5px;color:var(--text-soft);line-height:1.65;
+  }
+  .divider-list li::before{
+    content:'';position:absolute;left:0;top:9px;width:8px;height:2px;background:var(--amber);
+  }
+
+  .hero-img-block{
+    width:100%;border-radius:12px;overflow:hidden;margin:18px 0 22px;
+    border:1px solid var(--line);
+  }
+  .hero-img-block .caption{
+    background:var(--ink);color:rgba(255,255,255,.75);
+    font-family:'JetBrains Mono',monospace;font-size:11px;padding:10px 14px;
+  }
+  .print-svg{display:block;width:100%;height:auto;}
+
+  .subhead{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15.5px;
+    color:var(--steel);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.03em;
+  }
+
+  /* ---------- INTEGRANTES ---------- */
+  .team{
+    max-width:760px;margin:20px auto 0;padding:36px 24px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+  }
+  .team .section-tag{margin-bottom:4px;}
+  .team h2{
+    font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;color:var(--ink);margin-bottom:18px;
+  }
+  .team ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .team li{
+    display:flex;align-items:center;gap:12px;
+    font-size:15px;color:var(--text);font-weight:500;
+    padding:12px 14px;border-radius:8px;background:var(--paper);
+  }
+  .avatar{
+    width:34px;height:34px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--steel),var(--amber));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:56px;background:var(--ink);color:rgba(255,255,255,.65);
+    text-align:center;padding:32px 20px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.03em;
+  }
+  footer .school{
+    font-family:'Space Grotesk',sans-serif;font-size:14px;color:#fff;margin-bottom:6px;font-weight:600;
+  }
+
+  @media (min-width:640px){
+    main{padding-top:64px;}
+    .acc-head h2{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="eyebrow">IES Integración de las Américas</span>
+    <span class="title">Nuevas Tecnologías</span>
+  </div>
+  <div class="burger" id="burger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<nav class="menu" id="menu">
+  <ul>
+    <li><a href="#video-presentation" data-target="video-presentation"><span class="num">01</span> Presentación</a></li>
+    <li><a href="#s1" data-target="s1"><span class="num">02</span> Qué es la tecnología</a></li>
+    <li><a href="#s2" data-target="s2"><span class="num">03</span> Importancia</a></li>
+    <li><a href="#video-nuevas-tecnologias" data-target="video-nuevas-tecnologias"><span class="num">04</span> Video nuevas tecnologías</a></li>
+    <li><a href="#s3" data-target="s3"><span class="num">05</span> Ejemplos de tecnologías</a></li>
+    <li><a href="#ejemplos" data-target="ejemplos"><span class="num">06</span> Ejemplos aplicados</a></li>
+    <li><a href="#team" data-target="team"><span class="num">07</span> Integrantes</a></li>
+  </ul>
+  <div class="menu-footer">IES INTEGRACIÓN DE LAS AMÉRICAS — TRABAJO PRÁCTICO N.º 1</div>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Trabajo práctico · Tecnología</span>
+  <h1>Nuevas<br><span>Tecnologías</span></h1>
+  <p class="sub">Un recorrido por las herramientas y disciplinas que están rediseñando la forma en que producimos, decidimos y nos movemos.</p>
+
+  <div class="circuit-wrap">
+    <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+      <path class="wire" d="M60,130 C120,60 160,60 220,90 S320,150 380,90 S460,40 480,60"/>
+      <path class="wire" d="M60,130 C110,190 170,200 220,170 S310,110 380,170 S450,220 480,190" style="animation-delay:.6s"/>
+      <path class="wire" d="M220,90 L220,170"/>
+      <path class="wire" d="M380,90 L380,170"/>
+
+      <circle class="node-dot pulse" cx="60" cy="130" r="4"/>
+      <text class="node-label" x="30" y="118">TECNOLOGÍA</text>
+
+      <circle class="node-dot pulse d2" cx="220" cy="90" r="4"/>
+      <text class="node-label" x="184" y="76">IMPRESIÓN 3D</text>
+
+      <circle class="node-dot pulse d3" cx="220" cy="170" r="4"/>
+      <text class="node-label" x="176" y="196">ROBÓTICA</text>
+
+      <circle class="node-dot pulse d4" cx="380" cy="90" r="4"/>
+      <text class="node-label" x="352" y="76">IA</text>
+
+      <circle class="node-dot pulse" cx="380" cy="170" r="4" style="animation-delay:1.8s"/>
+      <text class="node-label" x="330" y="196">VEHÍCULOS AUTÓNOMOS</text>
+
+      <circle class="node-dot pulse d2" cx="480" cy="60" r="4"/>
+      <text class="node-label" x="450" y="46">BIOTECH</text>
+
+      <circle class="node-dot pulse d3" cx="480" cy="190" r="4"/>
+      <text class="node-label" x="440" y="212">CRYPTO</text>
+    </svg>
+  </div>
+</section>
+
+<main>
+
+  <span class="section-tag">Toca cada tarjeta para desplegar el contenido</span>
+  <p class="intro-line">La tecnología es el conjunto de nociones y conocimientos científicos que el ser humano usa para resolver problemas y satisfacer necesidades.</p>
+
+  <div class="accordion" id="accordion">
+
+    <!-- BLOQUE: Video de presentación desde Google Drive -->
+    <div class="acc-item" id="video-presentation">
+      <button class="acc-head">
+        <div class="left">
+          <span class="idx">01</span>
+          <h2>Video de presentación</h2>
+        </div>
+        <span class="plus"></span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <div style="position:relative;padding-top:56.25%;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px;">
+            <iframe src="https://drive.google.com/file/d/1sA6IwzxbiuR9h30D7C8V621Oak-x2DsT/preview" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 1 -->
+    <div class="acc-item" id="s1">
+      <button class="acc-head">
+        <div class="left">
+          <span class="idx">02</span>
+          <h2>¿Qué es la tecnología?</h2>
+        </div>
+        <span class="plus"></span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <p>Es un concepto amplio que abarca disciplinas como la <b>electrónica</b>, el <b>arte</b> o la <b>medicina</b>. Por ejemplo: la creación de robots para automatizar tareas repetitivas, o la clonación animal.</p>
+
+          <div class="subhead">Características</div>
+          <ul class="divider-list">
+            <li>Está presente en todos los ámbitos de la vida personal y en sociedad: el trabajo, la educación, la medicina, la comunicación.</li>
+            <li>Permite fabricar nuevos objetos: el ser humano modifica el medio que lo rodea.</li>
+            <li>Es responsable de la mayoría de los descubrimientos del hombre.</li>
+            <li>Bien utilizada mejora la calidad de vida; mal utilizada puede causar graves daños.</li>
+            <li>Está sujeta al cambio: los cambios tecnológicos se dan de manera discontinua.</li>
+            <li>Sus desarrollos implican cambios culturales, laborales y sociales.</li>
+            <li>Un desarrollo tecnológico dispar puede generar brechas sociales y económicas entre regiones o naciones.</li>
+          </ul>
+
+          <div class="subhead">Tipos de tecnologías (según el producto)</div>
+          <div class="term-grid">
+            <div class="term">
+              <img class="term-thumb" src="assets/images/tecnologia-dura.jpg" alt="Tecnologías duras">
+              <div class="term-body">
+                <h3>Tecnologías duras <span class="tag">bienes tangibles</span></h3>
+                <p>Utilizan ciencias duras como ingeniería, mecánica, matemática, física y química. El producto obtenido es visible y tangible. Ejemplo: la elaboración de un dispositivo móvil.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/tecnologia-blanda.jpg" alt="Tecnologías blandas">
+              <div class="term-body">
+                <h3>Tecnologías blandas <span class="tag">servicios / teorías</span></h3>
+                <p>Se apoyan en ciencias humanísticas como sociología, psicología y economía. El producto no es tangible: son servicios, estrategias o teorías. Ejemplo: la elaboración de un software.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2 -->
+    <div class="acc-item" id="s2">
+      <button class="acc-head">
+        <div class="left">
+          <span class="idx">03</span>
+          <h2>Importancia de la tecnología</h2>
+        </div>
+        <span class="plus"></span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <p>Los descubrimientos y nuevas herramientas producidas por la tecnología fueron <b>clave para el desarrollo humano y de las sociedades</b>. Permite mejorar la producción, ahorrar tiempo, aumentar la calidad de vida, facilitar la vida en sociedad, acortar distancias y conocer el planeta.</p>
+          <p>Surgió como una necesidad del hombre de suplir deseos individuales y colectivos, usando conocimiento científico y técnicas para resolver problemas. <b>Le ha permitido al ser humano conocer a fondo el medio que lo rodea y modificarlo</b> para lograr sus fines.</p>
+          <p>Ha traído consigo descubrimientos en el plano de la medicina, avances en el acceso a la información, en la comunicación, el transporte y la simplificación de tareas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE: Video sobre nuevas tecnologías desde Google Drive -->
+    <div class="acc-item" id="video-nuevas-tecnologias">
+      <button class="acc-head">
+        <div class="left">
+          <span class="idx">04</span>
+          <h2>Video sobre nuevas tecnologías</h2>
+        </div>
+        <span class="plus"></span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <div style="position:relative;padding-top:56.25%;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px;">
+            <iframe src="https://drive.google.com/file/d/1ILuODlCLRjtx5KhGzOXDGSGEoBSsUe2t/preview" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3 -->
+    <div class="acc-item" id="s3">
+      <button class="acc-head">
+        <div class="left">
+          <span class="idx">05</span>
+          <h2>Ejemplos de tecnologías</h2>
+        </div>
+        <span class="plus"></span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+
+          <div class="hero-img-block">
+            <svg class="print-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="220" fill="#0B2137"/>
+              <rect x="0" y="0" width="500" height="220" fill="url(#g)" opacity="0.5"/>
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2C5D82"/>
+                  <stop offset="100%" stop-color="#0B2137"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#E3B65C" stroke-width="1.6" fill="none" opacity="0.85">
+                <path d="M150,190 L150,60 L200,40 L200,190"/>
+                <path d="M160,175 L190,175 M160,155 L190,155 M160,135 L190,135 M160,115 L190,115 M160,95 L190,95 M160,75 L190,75"/>
+              </g>
+              <rect x="120" y="30" width="110" height="10" fill="#4C86AC"/>
+              <circle cx="175" cy="25" r="5" fill="#E3B65C"/>
+              <line x1="175" y1="18" x2="175" y2="8" stroke="#E3B65C" stroke-width="2"/>
+              <text x="250" y="70" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12">IMPRESIÓN 3D</text>
+              <text x="250" y="92" fill="#B9C7D2" font-family="Inter, sans-serif" font-size="10.5">superposición de capas</text>
+              <text x="250" y="108" fill="#B9C7D2" font-family="Inter, sans-serif" font-size="10.5">de material</text>
+            </svg>
+            <div class="caption">Las impresoras 3D crean objetos tridimensionales superponiendo capas de materiales.</div>
+          </div>
+
+          <div class="term-grid">
+            <div class="term">
+              <img class="term-thumb" src="assets/images/3d-printing.jpg" alt="Impresión 3D">
+              <div class="term-body">
+                <h3>Impresión 3D <span class="tag">fabricación aditiva</span></h3>
+                <p>Crea de forma eficiente piezas únicas y geometrías complejas en gran variedad de materiales, mediante la superposición de capas. Se utiliza en múltiples industrias.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/artificial-intelligence.jpg" alt="Inteligencia artificial">
+              <div class="term-body">
+                <h3>Inteligencia artificial <span class="tag">cognición</span></h3>
+                <p>Implica la creación de máquinas que imitan funciones cognitivas humanas. Se aplica en economía, medicina, transporte, videojuegos, reconocimiento de escritura, del habla y de patrones en asistentes en línea.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/autonomous-car-tech.jpg" alt="Vehículos autónomos">
+              <div class="term-body">
+                <h3>Vehículos autónomos <span class="tag">movilidad</span></h3>
+                <p>Automóviles sin conductor programados para imitar las capacidades humanas de manejo. Perciben el entorno mediante láser, radares y visión computarizada.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/robotics.jpg" alt="Robótica">
+              <div class="term-body">
+                <h3>Robótica <span class="tag">automatización</span></h3>
+                <p>Combina ingeniería electrónica, eléctrica e informática para diseñar robots que realizan tareas rutinarias o abaratan costos de producción en la industria.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/biotechnology.jpg" alt="Biotecnología">
+              <div class="term-body">
+                <h3>Biotecnología <span class="tag">sistemas vivos</span></h3>
+                <p>Utiliza sistemas biológicos y organismos vivos para crear productos, como vacunas y anticuerpos. Se aplica en medicina, agricultura, industria y medio ambiente.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/cryptocurrency.jpg" alt="Criptomonedas">
+              <div class="term-body">
+                <h3>Criptomonedas <span class="tag">registro distribuido</span></h3>
+                <p>Divisas digitales que utilizan tecnología de registro distribuido, permitiendo sincronizar transacciones entre múltiples usuarios en distintas ubicaciones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN: Ejemplos aplicados (sección individual en el menú) -->
+    <div class="acc-item" id="ejemplos">
+      <button class="acc-head">
+        <div class="left">
+          <span class="idx">06</span>
+          <h2>Ejemplos aplicados</h2>
+        </div>
+        <span class="plus"></span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <div class="term-grid">
+            <div class="term">
+              <img class="term-thumb" src="assets/images/purificador-agua-solar.jpg" alt="Purificadores de agua solares">
+              <div class="term-body">
+                <h3>Purificadores de agua solares <span class="tag">acceso a agua potable</span></h3>
+                <p>Funcionan usando energía solar para desalinizar o filtrar agua contaminada en zonas rurales o sin electricidad, haciendo que sea segura para consumo humano.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/riego-inteligente.jpg" alt="Sensores de riego inteligente">
+              <div class="term-body">
+                <h3>Sensores de riego inteligente <span class="tag">agricultura de precisión</span></h3>
+                <p>Miden la humedad del suelo, condiciones climáticas y necesidades del cultivo en tiempo real para activar el riego solo cuando es necesario, ahorrando agua y aumentando el rendimiento.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/protesis-3d.jpg" alt="Prótesis impresas en 3D">
+              <div class="term-body">
+                <h3>Prótesis impresas en 3D <span class="tag">salud accesible</span></h3>
+                <p>Permiten fabricar prótesis personalizadas y económicas mediante impresión 3D, reduciendo tiempos y costos frente a las prótesis tradicionales y mejorando el acceso en comunidades vulnerables.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/vehiculo-autonomo.jpg" alt="Vehículos autónomos con sensores">
+              <div class="term-body">
+                <h3>Vehículos autónomos con sensores de seguridad <span class="tag">seguridad vial</span></h3>
+                <p>Usan radares, LIDAR y visión computarizada para percibir el entorno y tomar decisiones de manejo, reduciendo la probabilidad de errores humanos y accidentes de tránsito.</p>
+              </div>
+            </div>
+            <div class="term">
+              <img class="term-thumb" src="assets/images/solar-domestico.jpg" alt="Sistemas solares domésticos">
+              <div class="term-body">
+                <h3>Sistemas solares domésticos <span class="tag">energía renovable</span></h3>
+                <p>Instalaciones fotovoltaicas compactas que proporcionan electricidad a hogares y pequeñas comunidades sin red, mejorando el acceso a energía limpia y reduciendo costos a largo plazo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="team" id="team">
+    <span class="section-tag">Trabajo realizado por</span>
+    <h2>Integrantes</h2>
+    <ul>
+      <li><span class="avatar">CL</span> Cabrera Singh María Lorena del Valle</li>
+      <li><span class="avatar">RC</span> Romano Reinaldo Carlos</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <div class="school">IES Integración de las Américas · Nuevas Tecnologías</div>
+  <div>@ReinArhiN- todos los derechos reservados</div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    menu.classList.toggle('open');
+  });
+
+  document.querySelectorAll('nav.menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.dataset.target;
+      const targetEl = document.getElementById(targetId);
+
+      burger.classList.remove('open');
+      menu.classList.remove('open');
+
+      setTimeout(() => {
+        targetEl.scrollIntoView({behavior:'smooth', block:'start'});
+        // If it's an accordion item, open it
+        if (targetEl.classList.contains('acc-item') && !targetEl.classList.contains('open')) {
+          openAccItem(targetEl);
+        }
+      }, 350);
+    });
+  });
+
+  function openAccItem(item){
+    const panel = item.querySelector('.acc-panel');
+    item.classList.add('open');
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+  }
+  function closeAccItem(item){
+    const panel = item.querySelector('.acc-panel');
+    panel.style.maxHeight = panel.scrollHeight + 'px'; // set current height first
+    requestAnimationFrame(() => {
+      panel.style.maxHeight = '0px';
+    });
+    item.classList.remove('open');
+  }
+
+  document.querySelectorAll('.acc-item').forEach(item => {
+    const head = item.querySelector('.acc-head');
+    head.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      if (isOpen){
+        closeAccItem(item);
+      } else {
+        openAccItem(item);
+      }
+    });
+  });
+
+  // Recalculate open panel heights on resize
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.acc-item.open').forEach(item => {
+      const panel = item.querySelector('.acc-panel');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    });
+  });
+</script>
+
+</body>
+</html>
